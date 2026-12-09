@@ -972,12 +972,13 @@ do
   Check(p, "Rares", "spShowRare", 2, -30, "Show rare pets.")
   Check(p, "Elites", "spShowElite", 72, -30, "Show elite pets (tough in the wild, normal once tamed).")
   Check(p, "Quest spawns", "spShowSpawned", 142, -30, "Show pets that only appear through a quest or trigger.")
-  Check(p, "Dungeon / raid", "spShowDungeon", 248, -30, "Include pets that live inside dungeons and raids.")
-  Check(p, "Hide tamed", "rareHideTamed", 362, -30, "Hide pets you've already tamed.")
-  Check(p, "Hide above my level", "rareHideHigh", 450, -30, "Hide pets you're too low level to tame yet.")
-  Check(p, "Fastest first", "rareSortSpeed", 590, -30, "Sort by attack speed (lowest number = fastest).")
+  Check(p, "Unique looks", "spShowUnique", 248, -30, "Show pets with a look no other tameable beast has.")
+  Check(p, "Dungeon / raid", "spShowDungeon", 354, -30, "Include pets that live inside dungeons and raids.")
+  Check(p, "Hide tamed", "rareHideTamed", 248, -52, "Hide pets you've already tamed.")
+  Check(p, "Hide above my level", "rareHideHigh", 342, -52, "Hide pets you're too low level to tame yet.")
+  Check(p, "Fastest first", "rareSortSpeed", 482, -52, "Sort by attack speed (lowest number = fastest).")
   Check(p, "Show untamed specials on the map", "rarePins", 2, -52,
-    "Pins for untamed rares (and outdoor elites / quest spawns) you can tame, even if they teach nothing you need.")
+    "Pins for untamed rares (and outdoor elites, quest spawns and unique looks) you can tame, even if they teach nothing you need.")
   local count = p:CreateFontString(nil, "OVERLAY", "GameFontNormal")
   count:SetPoint("TOPRIGHT", -8, -56)
 
@@ -1263,7 +1264,7 @@ do
       if r.tamed then tamed = tamed + 1 end
       local tameable = ns.CanTame(r.t)
       local sp = r.t
-      local typeOk = (o.spShowRare and sp.rare) or (o.spShowElite and sp.elite) or (o.spShowSpawned and sp.spawned)
+      local typeOk = ns.RS.TypeShown(sp, o)
       -- Search filter: match name, family, or zone
       local matches = not searching or r.name:lower():find(s, 1, true) or sp.family:lower():find(s, 1, true) or sp.zone:lower():find(s, 1, true)
       if typeOk and (o.spShowDungeon or not sp.dungeon)
@@ -1479,7 +1480,7 @@ do
   y = y - 24
   Check(p, "Hide ALL beast pins", "pinsOff", 4, y, "Master switch for every pin this addon draws. Same as right-clicking the minimap button.",
     function() Geo.QueuePins(true) end)
-  Check(p, "Show untamed special pets on the map", "rarePins", 300, y, "Pins for untamed rares (and outdoor elites / quest spawns) you can tame, even if they teach nothing you need.")
+  Check(p, "Show untamed special pets on the map", "rarePins", 300, y, "Pins for untamed rares (and outdoor elites, quest spawns and unique looks) you can tame, even if they teach nothing you need.")
   y = y - 24
   Check(p, "Open the map on the first waypoint", "routeOpenMap", 4, y, "When you set waypoints, open the world map on the first stop (not in combat).")
   Check(p, "Draw the hunt route on the world map", "routeLines", 300, y, "Numbered stops joined by a dotted line, nearest first. Pick the color and opacity below.", function() ns.Geo.DrawRoute() end)
@@ -1571,10 +1572,14 @@ do
   y = y - 24
   Check(p, "Play a sound with alerts", "alertSound", 4, y, "Raid-warning sound when an alert fires.")
   Check(p, "Remind me about pet upgrades", "upgradeAlert", 300, y, "Chat reminder when you know a better rank than your pet has.")
+  Check(p, "Alerts in a movable popup", "alertPopup", 560, y,
+    "Show the tame-it alerts in the Beast Training popup instead of the raid-warning text in the middle of the screen. Drag the popup to move it; /btt popup shows it so you can place it.")
   y = y - 24
   Check(p, "Pet level-up nudges", "levelNudge", 4, y, "Chat message when your pet reaches the level for a new rank.")
   Check(p, "Let RareScanner alert for rares", "rsHandlesRares", 300, y,
     "If RareScanner is installed it already alerts for rares on its list. With this on, Beast Training Tracker skips its own alert for those so you don't get two.")
+  local movePopup = Button(p, "Move popup", 100, function() if ns.ShowSampleToast then ns.ShowSampleToast() end end)
+  movePopup:SetPoint("TOPRIGHT", -8, y)
   y = y - 24
   Check(p, "Popup when I learn a new ability", "learnToast", 4, y,
     "On-screen popup (with sound) whenever a new pet ability rank is learned - e.g. from a beast you just tamed.")

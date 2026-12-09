@@ -2,6 +2,24 @@
 
 All notable changes to Beast Training Tracker, newest first.
 
+## 2.1.4 - 2026-12-09
+
+### Added
+
+- **22 more special pets**, including **Ghost Saber** (Cat, 19-20, Ruins of Mathystra in Darkshore). Thanks to **IceWolf113** for spotting it was missing! The list only had pets that are rare, elite or quest spawns, so beasts whose only special trait is a look no other beast has were left out:
+  - **Unique looks**: Bloodwing Bat, Tainted Hyjal Bear, Urs'anah, Scrawny Ursera, Shadowgale Shriekling, Shriekling Fledgling, Shriekling Matriarch, Jai'vhanel, Marsh Owl, Plagued Swine, Prideclaw, Ghost Saber, Nightsaber Guardian, Frostsaber Pride Watcher, Methuselah Crab, Gray Fox, Rustleaf Fox, Vuldren Alpha, Blisterpaw Hyena, Galestrider and Rabid Forest Wolf
+  - **Elite quest spawn**: Head Scratcher (Bear, 60, Mount Hyjal)
+
+  Zaricotl is now level 55-56 and Ta'shkal level 57, as Petopia lists them.
+- **Unique looks** filter on the Rare Pets page, next to Rares, Elites and Quest spawns, in both windows. It's on by default. In the classic window, Hide tamed, Hide above my level and Fastest first moved down to the second row to make room.
+- **Move the popup**: drag the Beast Training popup anywhere on screen. It remembers the spot and can't be dragged off screen. `/btt popup` (or **Move popup** in Settings) shows it so you can place it, and `/btt popup reset` puts it back. Right-click closes it. It no longer fades while your mouse is over it.
+- **Show alerts in a movable popup** (Settings, Alerts, off by default): shows the "teaches ... - tame it!" alerts in that popup instead of the raid-warning text in the middle of the screen, which can't be moved and other addons can push off screen. Thanks to **Sylfurious** for asking!
+
+### Changed
+
+- The popup now closes on right-click instead of left-click, since left-click drags it.
+- Killing a pet that's special only for its look (some, like Blisterpaw Hyena, are everyday mobs) doesn't add a "Brought down" line to the Chronicle.
+
 ## 2.1.3 - 2026-11-27
 
 ### Fixed

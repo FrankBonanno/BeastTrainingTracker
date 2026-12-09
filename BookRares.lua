@@ -141,14 +141,15 @@ local function Check(label, key, x, y, tip, onChange)
 end
 
 Check("Rares", "spShowRare", 0, 0, "Show rare pets.")
-Check("Elites", "spShowElite", 110, 0, "Show elite pets (tough in the wild, normal once tamed).")
+Check("Elites", "spShowElite", 62, 0, "Show elite pets (tough in the wild, normal once tamed).")
+Check("Unique looks", "spShowUnique", 140, 0, "Show pets with a look no other tameable beast has.")
 Check("Quest spawns", "spShowSpawned", 270, 0, "Show pets that only appear through a quest or trigger.")
 Check("Dungeons & raids", "spShowDungeon", 400, 0, "Include pets that live inside dungeons and raids.")
 Check("Hide tamed", "rareHideTamed", 0, -22, "Hide pets you've already tamed.")
 Check("Hide above my level", "rareHideHigh", 110, -22, "Hide pets you're too low level to tame yet.")
 Check("Fastest first", "rareSortSpeed", 270, -22, "Sort by attack speed (lowest number = fastest).")
 Check("Map pins for untamed", "rarePins", 400, -22,
-  "Pins for untamed rares (and outdoor elites / quest spawns) you can tame, even if they teach nothing you need.")
+  "Pins for untamed rares (and outdoor elites, quest spawns and unique looks) you can tame, even if they teach nothing you need.")
 
 local rsText = Font(index, "GameFontNormalSmall")
 rsText:SetPoint("TOPRIGHT", index, "TOPRIGHT", 0, -5)
@@ -441,7 +442,7 @@ local function RenderIndex()
     if r.tamed then tamed = tamed + 1 end
     local sp = r.t
     local tameable = ns.CanTame(sp)
-    local typeOk = (o.spShowRare and sp.rare) or (o.spShowElite and sp.elite) or (o.spShowSpawned and sp.spawned)
+    local typeOk = ns.RS.TypeShown(sp, o)
     local matches = s == "" or r.name:lower():find(s, 1, true) or sp.family:lower():find(s, 1, true)
       or sp.zone:lower():find(s, 1, true)
     if typeOk and (o.spShowDungeon or not sp.dungeon)

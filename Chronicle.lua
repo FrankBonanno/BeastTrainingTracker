@@ -296,7 +296,9 @@ function C.OnKill(family, name)
   rec.prey[family] = (rec.prey[family] or 0) + 1
   local d = Day(rec)
   d.kills = d.kills + 1
-  if name and ns.rarePetByName and ns.rarePetByName[name] then
+  local sp = name and ns.rarePetByName and ns.rarePetByName[name]
+  -- unique looks alone include common mobs (Blisterpaw Hyena...): no trophy line for those
+  if sp and (sp.rare or sp.elite or sp.spawned) then
     local icon = ns.RS and ns.RS.FamilyIcon(family)
     Add(rec, "trophy", ("Brought down %s together in %s."):format(name, Zone()), nil, icon)
   end

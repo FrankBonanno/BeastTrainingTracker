@@ -222,7 +222,14 @@ function RS.TypeText(p)
   if p.rare then parts[#parts + 1] = "|cffff8000Rare|r" end
   if p.elite then parts[#parts + 1] = "|cffffd100Elite|r" end
   if p.spawned then parts[#parts + 1] = "|cff69ccf0Spawned|r" end
+  if #parts == 0 and p.unique then parts[#parts + 1] = "|cffffd100Unique look|r" end
   return table.concat(parts, " ")
+end
+
+-- Does the type filter (Rares / Elites / Quest spawns / Unique looks) let this pet through?
+function RS.TypeShown(p, o)
+  return (o.spShowRare and p.rare) or (o.spShowElite and p.elite) or (o.spShowSpawned and p.spawned)
+    or (o.spShowUnique ~= false and p.unique) or false
 end
 
 -- One special pet: { name, t (family/level/zone), speed, traits, teaches, status, tamed, icon }

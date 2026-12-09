@@ -8,6 +8,7 @@
 --
 -- { name, family, level, zone, speed (nil = not listed), flags }
 -- flags: R = rare, E = elite, S = spawned (quest/trigger), U = unique look
+-- Every pet needs at least one flag; a pet with only U shows under "Unique looks".
 
 local _, ns = ...
 
@@ -28,7 +29,7 @@ local P = {
   { "Vultros", "Carrion Bird", "26", "Westfall", nil, "R" },
   { "Lord Condar", "Carrion Bird", "15-16", "Loch Modan", 2.0, "R" },
   { "Greater Firebird", "Carrion Bird", "46", "Tanaris", 2.0, "R" },
-  { "Zaricotl", "Carrion Bird", "55", "Badlands", 2.0, "RE" },
+  { "Zaricotl", "Carrion Bird", "55-56", "Badlands", 2.0, "RE" },
   { "Spiteflayer", "Carrion Bird", "52", "Blasted Lands", 1.2, "R" },
   { "Shal'ma", "Cat", "9", "Echo Isles, Durotar", 1.3, "R" },
   { "Shadowclaw", "Cat", "13", "Darkshore", 1.5, "R" },
@@ -38,7 +39,7 @@ local P = {
   { "Duskstalker", "Cat", "9", "Teldrassil", 1.4, "R" },
   { "Dishu", "Cat", "13", "The Barrens", 1.5, "R" },
   { "Rak'shiri", "Cat", "57", "Winterspring", 1.5, "R" },
-  { "Ta'shkal", "Cat", "58", "Mount Hyjal", 1.0, "SU" },
+  { "Ta'shkal", "Cat", "57", "Mount Hyjal", 1.0, "SU" },
   { "The Rake", "Cat", "10", "The Golden Plains, Mulgore", 1.2, "R" },
   { "Ripscale", "Crocolisk", "39", "Dustwallow Marsh", nil, "R" },
   { "Sewer Beast", "Crocolisk", "50", "Stormwind City", nil, "R" },
@@ -94,6 +95,7 @@ local P = {
   { "Greater Kraul Bat", "Bat", "32", "Razorfen Kraul (Dungeon)", 2.0, "E" },
   { "Shrike Bat", "Bat", "38-39", "Uldaman (Dungeon)", 2.0, "E" },
   { "Elmpaw", "Bear", "12", "Elwynn Forest", 2.0, "E" },
+  { "Head Scratcher", "Bear", "60", "Mount Hyjal", 2.0, "ES" },
   { "Ol' Sooty", "Bear", "20", "Grizzlepaw Ridge, Loch Modan", 2.0, "E" },
   { "Ursius", "Bear", "56", "Winterspring", 2.4, "E" },
   { "Rotting Agam'ar", "Boar", "27-28", "Razorfen Kraul (Dungeon)", 2.0, "EU" },
@@ -167,6 +169,29 @@ local P = {
   { "Enraged Stanley", "Wolf", "24", "Hillsbrad Foothills", 1.3, "S" },
   { "Hungry Crocolisk", "Crocolisk", "37-38", "Riverglades", 2.0, "S" },
   { "Gharrik", "Carrion Bird", "40", "Badlands", 2.0, "SU" },
+
+  -- Unique looks only (not rare, elite or spawned) ---------------------
+  { "Bloodwing Bat", "Bat", "25-26", "Hillsbrad Foothills", 2.0, "U" },
+  { "Tainted Hyjal Bear", "Bear", "56-57", "Mount Hyjal", 2.0, "U" },
+  { "Urs'anah", "Bear", "5", "Thendal Cave, Zephras Isle", 2.5, "U" },
+  { "Scrawny Ursera", "Bear", "3-4", "Thendal Grove, Zephras Isle", 2.5, "U" },
+  { "Shadowgale Shriekling", "Bird of Prey", "10-11", "Shadowgale Forest, Zephras Isle", 2.0, "U" },
+  { "Shriekling Fledgling", "Bird of Prey", "8-9", "Shriekling Den, Zephras Isle", 2.0, "U" },
+  { "Shriekling Matriarch", "Bird of Prey", "9", "Shriekling Den, Zephras Isle", 2.0, "U" },
+  { "Jai'vhanel", "Bird of Prey", "12", "Ameth'Aran, Darkshore", 2.0, "U" },
+  { "Marsh Owl", "Bird of Prey", "60", "Misty Shore, Alterac Mountains", 2.0, "U" },
+  { "Plagued Swine", "Boar", "60", "Eastern Plaguelands", 2.0, "U" },
+  { "Prideclaw", "Cat", "5", "Shen'dar Highlands, Zephras Isle", 1.4, "U" },
+  { "Ghost Saber", "Cat", "19-20", "Ruins of Mathystra, Darkshore", 2.0, "U" },
+  { "Nightsaber Guardian", "Cat", "57-59", "Summit of Eternity, Mount Hyjal", 1.5, "U" },
+  { "Frostsaber Pride Watcher", "Cat", "59-60", "Winterspring", 1.5, "U" },
+  { "Methuselah Crab", "Crab", "60", "Swamp of Sorrows", 2.0, "U" },
+  { "Gray Fox", "Fox", "22-23", "Duskwood", 2.0, "U" },
+  { "Rustleaf Fox", "Fox", "56-57", "Mount Hyjal", 2.5, "U" },
+  { "Vuldren Alpha", "Fox", "10", "Gustberry Lowlands, Zephras Isle", 2.0, "U" },
+  { "Blisterpaw Hyena", "Hyena", "44-45", "Tanaris", 2.0, "U" },
+  { "Galestrider", "Tallstrider", "5-6", "Shen'dar Highlands, Zephras Isle", 2.0, "U" },
+  { "Rabid Forest Wolf", "Wolf", "8-9", "Whispering Forest, Tirisfal Glades", 2.0, "U" },
 }
 
 ns.rarePets, ns.rarePetByName = {}, {}

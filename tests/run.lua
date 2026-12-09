@@ -64,10 +64,28 @@ test("special pets data: unique names, known families, sane speeds and flags", f
     ok(FAMILIES[p.family], p.name .. " has unknown family " .. tostring(p.family))
     ok(p.minLevel > 0, p.name .. " has no level")
     ok(p.speed == nil or (p.speed >= 0.5 and p.speed <= 3.0), p.name .. " has odd speed")
-    ok(p.rare or p.elite or p.spawned, p.name .. " isn't rare, elite or spawned")
+    ok(p.rare or p.elite or p.spawned or p.unique, p.name .. " isn't rare, elite, spawned or a unique look")
     eq(ns.rarePetByName[p.name], p, p.name .. " lookup")
   end
   ok(seen["The Rake"] and seen["Vulgara the Insatiable"], "expected The Rake and Vulgara in the list")
+end)
+
+test("special pets: unique looks like Ghost Saber are listed and filterable", function()
+  local ns = H.load()
+  local gs = ns.rarePetByName["Ghost Saber"]
+  ok(gs, "Ghost Saber missing")
+  eq(gs.family, "Cat") eq(gs.zone, "Ruins of Mathystra, Darkshore") eq(gs.minLevel, 19)
+  ok(gs.unique and not gs.rare and not gs.elite and not gs.spawned, "Ghost Saber is a unique look only")
+  has(ns.RS.TypeText(gs), "Unique look")
+  local o = ns.db.opts
+  eq(o.spShowUnique, true, "unique looks shown by default")
+  ok(ns.RS.TypeShown(gs, o), "Ghost Saber should pass the default filter")
+  o.spShowUnique = false
+  ok(not ns.RS.TypeShown(gs, o), "Ghost Saber should hide with Unique looks off")
+  ok(ns.RS.TypeShown(ns.rarePetByName["Zopilote"], o), "Zopilote is still a rare")
+  for _, name in ipairs({ "Zopilote", "Kackle", "Old Rusthowl", "Head Scratcher", "Ombassa", "Gharrik", "Krek the Noxious" }) do
+    ok(ns.rarePetByName[name], name .. " missing")
+  end
 end)
 
 test("rare ids are numbers for known beasts", function()
@@ -90,6 +108,7 @@ test("fresh install creates empty saved data with defaults", function()
   eq(next(ns.db.known), nil, "known should start empty")
   eq(ns.db.opts.hideKnown, false, "hideKnown default")
   eq(ns.db.opts.learnToast, true, "learnToast default")
+  eq(ns.db.opts.alertPopup, false, "alertPopup default")
   ok(type(ns.db.tamedRares) == "table", "tamedRares table")
 end)
 

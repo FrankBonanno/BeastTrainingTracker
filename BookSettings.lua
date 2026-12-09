@@ -112,7 +112,7 @@ Check(s1, 1, y, "Hide ALL beast pins", "pinsOff",
   function() Geo.QueuePins(true) end)
 y = y + STEP
 Check(s1, 1, y, "Show untamed special pets on the map", "rarePins",
-  "Pins for untamed rares (and outdoor elites / quest spawns) you can tame, even if they teach nothing you need.")
+  "Pins for untamed rares (and outdoor elites, quest spawns and unique looks) you can tame, even if they teach nothing you need.")
 y = y + STEP + 18
 
 y = Section(s1, 1, y, "Hunt Route")
@@ -251,6 +251,11 @@ Check(s2, 1, y, "Alert when a teacher's nameplate appears", "alertNameplate",
   "Same alert as soon as a teacher's nameplate shows up nearby (needs enemy nameplates on).")
 y = y + STEP
 Check(s2, 1, y, "Play a sound with alerts", "alertSound", "Raid-warning sound when an alert fires.")
+y = y + STEP
+Check(s2, 1, y, "Show alerts in a movable popup", "alertPopup",
+  "Show the tame-it alerts in the Beast Training popup instead of the raid-warning text in the middle of the screen. Drag the popup to move it; /btt popup shows it so you can place it.")
+local movePopup = Button(s2, "Move popup", 90, function() if ns.ShowSampleToast then ns.ShowSampleToast() end end)
+movePopup:SetPoint("TOPLEFT", COL_X[1] + COL_W - 90, -y)
 y = y + STEP
 Check(s2, 1, y, "Remind me about pet upgrades", "upgradeAlert",
   "Chat reminder when you know a better rank than your pet has.")

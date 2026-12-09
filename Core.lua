@@ -714,8 +714,8 @@ local DEFAULTS = {
   mapPins = true, minimapPins = true, pinsOff = false, learnToast = true, routeOpenMap = true, routeLines = true,
   -- rare pets
   rareHideTamed = false, rareHideHigh = false, rarePins = true, rareSortSpeed = false,
-  spShowRare = true, spShowElite = true, spShowSpawned = true, spShowDungeon = false,
-  alertTarget = true, alertNameplate = true, alertSound = true, rsHandlesRares = true,
+  spShowRare = true, spShowElite = true, spShowSpawned = true, spShowUnique = true, spShowDungeon = false,
+  alertTarget = true, alertNameplate = true, alertSound = true, alertPopup = false, rsHandlesRares = true,
   tracker = true, trackerAutoHide = false,
   petXpBar = true, petXpHeight = 7, petXpAutoWidth = true, petXpWidth = 160, petXpTextAlways = false, petXpLock = false,
   petXpShowName = true, petXpShowLevel = true, petXpShowXP = true, petXpShowPct = true,
@@ -1132,6 +1132,12 @@ SlashCmdList.BEASTTRAININGTRACKER = function(msg)
     DumpSpellbook()
   elseif msg == "book" then
     if ns.ToggleBook then ns.ToggleBook() end
+  elseif msg == "popup" then
+    if ns.ShowSampleToast then ns.ShowSampleToast() end
+  elseif msg == "popup reset" then
+    ns.db.toastPos = nil
+    if ns.PlaceToast then ns.PlaceToast() end
+    if ns.ShowSampleToast then ns.ShowSampleToast() end
   elseif msg == "mapcheck" then
     if ns.Chronicle and ns.Chronicle.MapCheck then ns.Chronicle.MapCheck() end
   elseif msg == "killcheck" then
@@ -1170,7 +1176,7 @@ SlashCmdList.BEASTTRAININGTRACKER = function(msg)
     Say("/btt classic | journal - switch between the classic window and the Hunter's Journal")
     Say("/btt pins - show/hide all beast pins on the map (same as minimap right-click)")
     Say("/btt tracker - show/hide the zone tracker   /btt minimap - show/hide minimap button")
-    Say("/btt petxp - pet XP bar options")
+    Say("/btt petxp - pet XP bar options   /btt popup - move the popup (/btt popup reset to put it back)")
     Say("/btt clearwp - remove waypoints this addon added   /btt status - saved data info")
     Say("/btt where <beast> - show where a beast's map locations come from")
     Say("/btt rares - rare teachers you still need, with RareScanner timers")

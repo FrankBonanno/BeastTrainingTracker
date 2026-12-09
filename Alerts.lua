@@ -54,7 +54,11 @@ local function Alert(unit, how)
   local who = (rare and "|cffff8000" or "|cffffd100") .. name .. "|r" .. (rare and " (rare)" or "")
   local msg = ("%s teaches |cff40ff40%s|r - tame it!"):format(who, table.concat(parts, ", "))
 
-  if RaidNotice_AddMessage and RaidWarningFrame then
+  if o.alertPopup and ns.Toast then
+    -- our own popup, which can be dragged anywhere (the raid-warning text can't)
+    ns.Toast("Tame it!", { ("%s teaches |cff40ff40%s|r"):format(who, table.concat(parts, ", ")) },
+      list[1].ab.icon, { quiet = true })
+  elseif RaidNotice_AddMessage and RaidWarningFrame then
     pcall(RaidNotice_AddMessage, RaidWarningFrame, msg, ChatTypeInfo and ChatTypeInfo["RAID_WARNING"] or { r = 1, g = 1, b = 1 })
   end
   ns.Say(msg)
@@ -122,13 +126,28 @@ local function RememberPetLevel()
 end
 
 ------------------------------------------------------------------------
--- On-screen popup ("toast") so a new ability is hard to miss
+-- On-screen popup ("toast") so a new ability is hard to miss.
+-- Drag it to move it (the spot is saved), right-click to close it.
 ------------------------------------------------------------------------
 local toast = CreateFrame("Button", "BeastTrainingTrackerToast", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
 toast:SetSize(360, 64)
 toast:SetPoint("TOP", UIParent, "TOP", 0, -170)
 toast:SetFrameStrata("DIALOG")
+toast:SetMovable(true)
+toast:SetClampedToScreen(true)
+toast:RegisterForDrag("LeftButton")
+toast:RegisterForClicks("RightButtonUp")
 toast:Hide()
+
+function ns.PlaceToast()
+  toast:ClearAllPoints()
+  local p = ns.db and ns.db.toastPos
+  if p then
+    toast:SetPoint(p[1], UIParent, p[2], p[3], p[4])
+  else
+    toast:SetPoint("TOP", UIParent, "TOP", 0, -170)
+  end
+end
 if toast.SetBackdrop then
   toast:SetBackdrop({
     bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
@@ -151,11 +170,36 @@ toast.body:SetPoint("TOPLEFT", toast.title, "BOTTOMLEFT", 0, -4)
 toast.body:SetPoint("RIGHT", -10, 0)
 toast.body:SetJustifyH("LEFT")
 toast.body:SetSpacing(2)
-toast:SetScript("OnClick", function(self) self:Hide() end)
-
 local hideAt
+toast:SetScript("OnClick", function(self) hideAt = nil; self:Hide() end)
+toast:SetScript("OnDragStart", function(self)
+  self.dragging = true
+  self:SetAlpha(1)
+  self:StartMoving()
+end)
+toast:SetScript("OnDragStop", function(self)
+  self:StopMovingOrSizing()
+  self.dragging = nil
+  local p, _, rp, x, y = self:GetPoint()
+  if ns.db then ns.db.toastPos = { p, rp, x, y } end
+  hideAt = GetTime() + 4
+end)
+toast:SetScript("OnEnter", function(self)
+  GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+  GameTooltip:AddLine("Beast Training popup", 1, 0.82, 0)
+  GameTooltip:AddLine("Drag to move it. Right-click to close it.", 1, 1, 1, true)
+  GameTooltip:Show()
+end)
+toast:SetScript("OnLeave", GameTooltip_Hide)
+
 toast:SetScript("OnUpdate", function(self)
   if not hideAt then return end
+  -- stay put while you're moving it or pointing at it
+  if self.dragging or (self.IsMouseOver and self:IsMouseOver()) then
+    hideAt = math.max(hideAt, GetTime() + 1)
+    self:SetAlpha(1)
+    return
+  end
   local left = hideAt - GetTime()
   if left <= 0 then
     hideAt = nil
@@ -165,7 +209,10 @@ toast:SetScript("OnUpdate", function(self)
   end
 end)
 
-function ns.Toast(title, lines, icon)
+-- opts: quiet = no level-up sound, stay = seconds on screen (default 8)
+function ns.Toast(title, lines, icon, opts)
+  opts = opts or {}
+  if not toast.dragging then ns.PlaceToast() end
   toast.icon:SetTexture(icon or "Interface\\Icons\\Ability_Hunter_BeastTraining")
   toast.title:SetText("|cffabd473" .. title .. "|r")
   toast.body:SetText(table.concat(lines, "\n"))
@@ -175,8 +222,16 @@ function ns.Toast(title, lines, icon)
   toast:SetHeight(math.max(64, 12 + th + 4 + bh + 14))
   toast:SetAlpha(1)
   toast:Show()
-  hideAt = GetTime() + 8
-  pcall(PlaySound, (SOUNDKIT and SOUNDKIT.LEVELUP) or 888, "Master")
+  hideAt = GetTime() + (opts.stay or 8)
+  if not opts.quiet then pcall(PlaySound, (SOUNDKIT and SOUNDKIT.LEVELUP) or 888, "Master") end
+end
+
+-- /btt popup: a sample popup to drag into place
+function ns.ShowSampleToast()
+  ns.Toast("Beast Training popup", {
+    "Drag me to where you want popups and alerts.",
+    "|cff9d9d9dRight-click to close.  /btt popup reset puts me back.|r",
+  }, nil, { quiet = true, stay = 20 })
 end
 
 -- Collect ranks learned in one burst, then show a single popup
